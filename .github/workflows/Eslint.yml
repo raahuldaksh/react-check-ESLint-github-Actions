@@ -35,5 +35,5 @@ jobs:
          uses: actions/upload-artifact@v5
          with:
            name: my-app2-build
-           path: /dist
+           path: dist/
            retention-days: 1
