@@ -77,7 +77,7 @@ jobs:
         with:
               name: react-build
               path: dist/
-              retention-days: 1  
+              retention-days: 7  
               
       - name: "install vercel cli"
         run: npm install --global vercel 
