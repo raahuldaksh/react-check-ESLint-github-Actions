@@ -77,7 +77,7 @@ jobs:
               
   
   deploy-jobs:
-    needs: [test-jobs]
+    needs: [lint-jobs , test-jobs , build-jobs]
     runs-on: ubuntu-latest
     steps:
       - name: checkout
