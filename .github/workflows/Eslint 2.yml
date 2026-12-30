@@ -29,6 +29,7 @@ jobs:
 
 
   test-jobs:
+      needs: [lint-jobs]
       runs-on: ubuntu-latest
       steps:
         - name: checkout
@@ -49,6 +50,7 @@ jobs:
 
 
   build-jobs:
+    needs: [test-jobs]
     runs-on: ubuntu-latest
     steps:
       - name: checkout
