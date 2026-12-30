@@ -29,4 +29,11 @@ jobs:
          run: npm run test
 
        - name: make react build
-         run: npm run build	 
+         run: npm run build
+
+       - name: create artifacts
+         uses: actions/upload-artifact@v5
+         with:
+           name: my-app2-build
+           path: /dist
+           retention-days: 1
