@@ -8,15 +8,14 @@ on:
       - qa
 
 jobs:
-  first:
-    name: first - lint
+  lint-jobs:
     runs-on: ubuntu-latest
     steps:
       - name: checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: setup node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
@@ -24,51 +23,52 @@ jobs:
       - name: install dependency
         run: npm ci
 
-      - name: run ESLint in app
+      - name: run ESLint
         run: npm run lint
 
-  second:
-    name: second - tests
+
+
+  test-jobs:
+      runs-on: ubuntu-latest
+      steps:
+        - name: checkout
+          uses: actions/checkout@v4
+
+        - name: setup node
+          uses: actions/setup-node@v4
+          with:
+            node-version: 24
+            cache: npm
+
+        - name: install dependency
+          run: npm ci
+
+        - name: run test cases
+          run: npm run test
+
+
+
+  build-jobs:
     runs-on: ubuntu-latest
     steps:
       - name: checkout
-        uses: actions/checkout@v7
-
+        uses: actions/checkout@v4
+            
       - name: setup node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-
+            
       - name: install dependency
         run: npm ci
-
-      - name: run test cases
-        run: npm run test
-
-  third:
-    name: third - build and artifacts
-    needs: [first, second]
-    runs-on: ubuntu-latest
-    steps:
-      - name: checkout
-        uses: actions/checkout@v7
-
-      - name: setup node
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-
-      - name: install dependency
-        run: npm ci
-
+            
       - name: make react build
         run: npm run build
-
+            
       - name: create artifacts
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v4
         with:
-          name: my-app2-build
-          path: dist/
-          retention-days: 1
+              name: react-build
+              path: dist/
+              retention-days: 1            
