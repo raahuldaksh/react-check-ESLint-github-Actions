@@ -23,28 +23,24 @@ jobs:
           node-version: 24
 
   third:
-    needs: [first, second]
     runs-on: ubuntu-latest
     steps:
       - name: install dependency
         run: npm ci
 
   fourth:
-    needs: third
     runs-on: ubuntu-latest
     steps:
       - name: run ESLint in app
         run: npm run lint
 
   fifth:
-    needs: third
     runs-on: ubuntu-latest
     steps:
       - name: run test cases
         run: npm run test
 
   sixth:
-    needs: third
     runs-on: ubuntu-latest
     steps:
       - name: make react build
@@ -60,3 +56,8 @@ jobs:
           name: my-app2-build
           path: dist/
           retention-days: 1
+
+
+# git add .
+# git commit -m"v1.5"
+# git push
